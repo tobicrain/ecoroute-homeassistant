@@ -4,9 +4,11 @@ Nimmt die Daten der iPhone-App **EcoRoute** entgegen und zeigt sie schön an: Ta
 OBD-Adapter, Fahrten mit Verbrauch, laufende Navigation und Kraftstoffpreise. Dazu eine Dashboard-Karte, Ereignisse für
 Automatisierungen und ein Gerät mit allen Sensoren.
 
+> Die Bilder unten zeigen Testdaten aus einem lokalen Home Assistant, keine echte Fahrt.
+
 - Kein Token, keine Cloud: Die App schickt ihre Daten an einen Webhook, den die Integration einrichtet. Die Adresse zeigt Home
   Assistant einmal bei der Einrichtung; sie ist wie ein Passwort.
-- Stand: Version 1.0.0, getestet gegen Home Assistant 2026.10.1 (30 automatische Tests, dazu ein Lauf mit der App im Simulator).
+- Stand: Version 1.1.0, getestet gegen Home Assistant 2026.10.1 (30 automatische Tests, dazu ein Lauf mit der App im Simulator).
   **Nicht** getestet: das Zusammenspiel mit einem echten OBD-Adapter und die Hintergrundabgleiche auf einem echten iPhone.
 
 ## Installieren
@@ -54,24 +56,37 @@ Diagnosesensoren; sie lassen sich in den Entitäten einschalten.
 Unbekannte Werte stehen auf „unbekannt“, nie auf 0. Nach einem Neustart von Home Assistant bleibt der letzte Wert stehen.
 Die Reichweiten sind Schätzungen aus Tankinhalt und Verbrauchsmodell der App.
 
-## Karte
+## Kacheln
 
-Die Integration lädt die Karte selbst, es ist keine Ressource einzutragen. Dashboard bearbeiten → Karte hinzufügen → **EcoRoute**,
-oder per YAML:
+Neun Karten, die sich frei kombinieren lassen. Die Integration lädt sie selbst, es ist keine Ressource einzutragen. Jede Karte hat
+einen grafischen Editor (Dashboard bearbeiten → Karte hinzufügen → „EcoRoute …“) und passt sich in der Raster-Ansicht an.
 
-```yaml
-type: custom:ecoroute-card
-# optional:
-# name: Mein Auto
-# device: <Geräte-ID>      # nur bei mehreren Fahrzeugen
-# show_trip: true
-# show_navigation: true
-# show_prices: true
-```
+| Karte | Zeigt |
+|---|---|
+| `custom:ecoroute-card` | Überblick: Tank-Ringe, Gesamtreichweite, Status, Navigation, Fahrten, Preise |
+| `custom:ecoroute-tank-card` | LPG und/oder Benzin als Ring oder Balken (`fuel: both/lpg/petrol`, `style: ring/bar`, `warn`, `low`) |
+| `custom:ecoroute-range-card` | Gesamtreichweite mit Balken, wie viel auf LPG und Benzin entfällt |
+| `custom:ecoroute-status-card` | Tacho mit Farbverlauf, Fahrstatus, Drehzahl, Kühlmittel, Bordspannung (`max_speed`) |
+| `custom:ecoroute-trip-card` | aktuelle und letzte Fahrt, Verbrauch eingefärbt gegen `target` (l/100 km), Kilometerstand |
+| `custom:ecoroute-navigation-card` | Ankunft, Ziel, Reststrecke, Kosten; **blendet sich ohne Navigation aus** (`always: true` zeigt einen Platzhalter) |
+| `custom:ecoroute-prices-card` | LPG-, Benzin-, Dieselpreis, der günstigste markiert, Kosten je 100 km |
+| `custom:ecoroute-chart-card` | Verlauf eines Messwerts (`metric`, `hours`, `target`), Standard: Verbrauch der Fahrten |
+| `custom:ecoroute-tile` | Einzelwert als Kachel mit Symbol, Farbe nach Grenzwerten und Balken (`metric: speed`, `coolant_temperature`, `odometer`, …) |
 
-Die Karte zeigt zwei Tank-Ringe (rot unter 15 %, gelb unter 30 %), die Gesamtreichweite, Status (fährt, Motor läuft, steht, App
-nicht erreichbar), die laufende Navigation, Kilometerstand, Fahrten und Preise. Ein Tipp auf einen Bereich öffnet die Entität.
-Sie findet die Entitäten über die Registrierung, nicht über feste IDs.
+Gemeinsame Optionen: `name` (Titel), `device` (Geräte-ID bei mehreren Fahrzeugen). Ein Tipp auf einen Bereich öffnet die Entität.
+Die Karten finden ihre Entitäten über die Registrierung (Plattform + Übersetzungsschlüssel), nicht über feste IDs; sie funktionieren
+deshalb in jeder Sprache und bei jedem Gerätenamen.
+
+Messwerte für `ecoroute-tile` und `ecoroute-chart-card`: `speed`, `rpm`, `coolant_temperature`, `battery_voltage`, `odometer`,
+`lpg_level`, `lpg_level_percent`, `lpg_range`, `petrol_level`, `petrol_level_percent`, `petrol_range`, `total_range`, `trip_distance`,
+`trip_consumption`, `last_trip_distance`, `last_trip_consumption`, `last_trip_fuel`, `last_trip_duration`, `price_lpg`, `price_petrol`,
+`price_diesel`, `remaining_distance`, `remaining_cost`, `destination`, `running_fuel`.
+
+Fertige Ansichten zum Einfügen: [`dashboards/sections.yaml`](dashboards/sections.yaml) (Raster-Ansicht) und
+[`dashboards/mobile-compact.yaml`](dashboards/mobile-compact.yaml) (Handy).
+
+![Raster-Ansicht (Beispiel mit Testdaten)](docs/desktop.jpg)
+![Handy, dunkel (Beispiel mit Testdaten)](docs/mobile-dark.jpg)
 
 ## Automatisierungen
 

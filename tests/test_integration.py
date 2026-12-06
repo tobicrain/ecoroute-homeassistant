@@ -85,7 +85,7 @@ async def test_ping_and_errors(hass, hass_client_no_auth, entry):
     client = await hass_client_no_auth()
     resp = await _send(hass, client, {"schema": 1, "ping": True})
     assert resp.status == 200
-    assert await resp.json() == {"ok": True, "ecoroute": 1, "name": "Dacia Bigster", "integration": "1.0.0"}
+    assert await resp.json() == {"ok": True, "ecoroute": 1, "name": "Dacia Bigster", "integration": "1.1.0"}
 
     resp = await _send(hass, client, {"schema": 7})
     assert resp.status == 422 and (await resp.json())["error"] == "unsupported_schema"

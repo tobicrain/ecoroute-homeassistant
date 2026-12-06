@@ -1,0 +1,33 @@
+# Dashboard „Auto“ mit der Raster-Ansicht („Abschnitte“) von Home Assistant.
+# Einfügen: Dashboard anlegen → ⋮ → Roh-Konfigurationseditor → Inhalt ersetzen.
+# Wer mehrere Fahrzeuge hat, ergänzt bei jeder Kachel `device: <Geräte-ID>`.
+views:
+  - title: Auto
+    path: auto
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: custom:ecoroute-status-card
+          - type: custom:ecoroute-tank-card
+          - type: custom:ecoroute-range-card
+      - type: grid
+        cards:
+          - type: custom:ecoroute-navigation-card   # erscheint nur während einer Navigation
+          - type: custom:ecoroute-trip-card
+            target: 8                               # Zielverbrauch l/100 km: grün darunter, gelb bis +15 %, rot darüber
+          - type: custom:ecoroute-prices-card
+      - type: grid
+        cards:
+          - type: custom:ecoroute-chart-card        # Verbrauch der letzten Fahrten
+            hours: 720
+            target: 8
+          - type: custom:ecoroute-tile
+            metric: coolant_temperature
+          - type: custom:ecoroute-tile
+            metric: battery_voltage
+          - type: custom:ecoroute-tile
+            metric: lpg_level_percent
+          - type: custom:ecoroute-tile
+            metric: odometer

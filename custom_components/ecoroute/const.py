@@ -20,7 +20,7 @@ SIGNAL_UPDATE = f"{DOMAIN}_update_{{}}"
 SIGNAL_EXTRAS = f"{DOMAIN}_extras_{{}}"
 
 CARD_URL = f"/{DOMAIN}_static/ecoroute-card.js"
-CARD_VERSION = "1.0.0"
+CARD_VERSION = "1.1.0"
 
 EVENT_TRIP_FINISHED = "trip_finished"
 EVENT_NAVIGATION_STARTED = "navigation_started"

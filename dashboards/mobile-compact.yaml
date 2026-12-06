@@ -1,0 +1,23 @@
+# Schmale Ansicht fürs Handy: Überblick oben, darunter Kacheln in zwei Spalten.
+views:
+  - title: Auto
+    path: auto
+    cards:
+      - type: custom:ecoroute-card
+      - type: custom:ecoroute-navigation-card
+      - type: grid
+        columns: 2
+        square: false
+        cards:
+          - type: custom:ecoroute-tile
+            metric: lpg_level_percent
+          - type: custom:ecoroute-tile
+            metric: petrol_level_percent
+          - type: custom:ecoroute-tile
+            metric: total_range
+          - type: custom:ecoroute-tile
+            metric: last_trip_consumption
+          - type: custom:ecoroute-tile
+            metric: odometer
+          - type: custom:ecoroute-tile
+            metric: price_lpg
