@@ -1,0 +1,45 @@
+{
+  "entity": {
+    "sensor": {
+      "lpg_level": {"default": "mdi:gas-cylinder"},
+      "lpg_level_percent": {"default": "mdi:gas-cylinder"},
+      "lpg_range": {"default": "mdi:map-marker-distance"},
+      "petrol_level": {"default": "mdi:gas-station"},
+      "petrol_level_percent": {"default": "mdi:gas-station"},
+      "petrol_range": {"default": "mdi:map-marker-distance"},
+      "total_range": {"default": "mdi:map-marker-distance"},
+      "running_fuel": {"default": "mdi:fuel", "state": {"lpg": "mdi:gas-cylinder", "petrol": "mdi:gas-station", "diesel": "mdi:gas-station-outline"}},
+      "speed": {"default": "mdi:speedometer"},
+      "rpm": {"default": "mdi:engine-outline"},
+      "coolant_temperature": {"default": "mdi:thermometer"},
+      "battery_voltage": {"default": "mdi:car-battery"},
+      "odometer": {"default": "mdi:counter"},
+      "trip_distance": {"default": "mdi:road-variant"},
+      "trip_consumption": {"default": "mdi:gas-station-outline"},
+      "last_trip_distance": {"default": "mdi:road-variant"},
+      "last_trip_consumption": {"default": "mdi:gas-station-outline"},
+      "last_trip_fuel": {"default": "mdi:water"},
+      "last_trip_duration": {"default": "mdi:timer-outline"},
+      "last_trip_time": {"default": "mdi:clock-outline"},
+      "price_lpg": {"default": "mdi:currency-eur"},
+      "price_petrol": {"default": "mdi:currency-eur"},
+      "price_diesel": {"default": "mdi:currency-eur"},
+      "destination": {"default": "mdi:flag-checkered"},
+      "remaining_distance": {"default": "mdi:map-marker-path"},
+      "arrival_time": {"default": "mdi:clock-check-outline"},
+      "remaining_cost": {"default": "mdi:cash"},
+      "vehicle": {"default": "mdi:car"},
+      "obd_adapter": {"default": "mdi:bluetooth"},
+      "app_version": {"default": "mdi:cellphone-cog"},
+      "last_update": {"default": "mdi:update"}
+    },
+    "binary_sensor": {
+      "obd_connected": {"default": "mdi:bluetooth-off", "state": {"on": "mdi:bluetooth-connect"}},
+      "engine_running": {"default": "mdi:engine-off", "state": {"on": "mdi:engine"}},
+      "moving": {"default": "mdi:car-brake-parking", "state": {"on": "mdi:car-side"}},
+      "navigation_active": {"default": "mdi:navigation-outline", "state": {"on": "mdi:navigation"}},
+      "app_online": {"default": "mdi:cellphone-off", "state": {"on": "mdi:cellphone-check"}}
+    },
+    "device_tracker": {"location": {"default": "mdi:car"}}
+  }
+}

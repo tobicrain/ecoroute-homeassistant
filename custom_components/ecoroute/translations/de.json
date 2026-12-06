@@ -1,0 +1,167 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "EcoRoute",
+        "description": "Legt ein Fahrzeug an, das die EcoRoute-App mit Werten füttert. Im nächsten Schritt bekommst du die Adresse, die du in der App einträgst.",
+        "data": {
+          "name": "Name des Fahrzeugs"
+        }
+      },
+      "pair": {
+        "title": "Mit der App koppeln",
+        "description": "Öffne in EcoRoute **Einstellungen → Home Assistant** und füge diese Adresse bei „EcoRoute-Erweiterung“ ein:\n\n`{url}`\n\nAuf dem iPhone geht es auch per Tipp auf [In EcoRoute öffnen]({link}).\n\nDie Adresse ist wie ein Passwort: Wer sie kennt, kann Werte senden. Du findest sie später unter **Konfigurieren** wieder."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "EcoRoute",
+        "description": "Kopplungs-Adresse für die App:\n\n`{url}`",
+        "data": {
+          "online_minutes": "Minuten ohne Nachricht, bis die App als nicht erreichbar gilt"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "lpg_level": {
+        "name": "LPG Tankinhalt"
+      },
+      "lpg_level_percent": {
+        "name": "LPG Tank Prozent"
+      },
+      "lpg_range": {
+        "name": "LPG Reichweite"
+      },
+      "petrol_level": {
+        "name": "Benzin Tankinhalt"
+      },
+      "petrol_level_percent": {
+        "name": "Benzin Tank Prozent"
+      },
+      "petrol_range": {
+        "name": "Benzin Reichweite"
+      },
+      "total_range": {
+        "name": "Gesamtreichweite"
+      },
+      "running_fuel": {
+        "name": "Aktueller Kraftstoff",
+        "state": {
+          "lpg": "LPG",
+          "petrol": "Benzin",
+          "diesel": "Diesel"
+        }
+      },
+      "speed": {
+        "name": "Geschwindigkeit"
+      },
+      "rpm": {
+        "name": "Drehzahl"
+      },
+      "coolant_temperature": {
+        "name": "Kühlmitteltemperatur"
+      },
+      "battery_voltage": {
+        "name": "Bordspannung"
+      },
+      "odometer": {
+        "name": "Kilometerstand"
+      },
+      "trip_distance": {
+        "name": "Fahrt Strecke"
+      },
+      "trip_consumption": {
+        "name": "Fahrt Verbrauch"
+      },
+      "last_trip_distance": {
+        "name": "Letzte Fahrt Strecke"
+      },
+      "last_trip_consumption": {
+        "name": "Letzte Fahrt Verbrauch"
+      },
+      "last_trip_fuel": {
+        "name": "Letzte Fahrt Kraftstoff"
+      },
+      "last_trip_duration": {
+        "name": "Letzte Fahrt Dauer"
+      },
+      "last_trip_time": {
+        "name": "Letzte Fahrt Zeitpunkt"
+      },
+      "price_lpg": {
+        "name": "LPG Preis"
+      },
+      "price_petrol": {
+        "name": "Benzin Preis"
+      },
+      "price_diesel": {
+        "name": "Diesel Preis"
+      },
+      "destination": {
+        "name": "Ziel"
+      },
+      "remaining_distance": {
+        "name": "Reststrecke"
+      },
+      "arrival_time": {
+        "name": "Ankunft"
+      },
+      "remaining_cost": {
+        "name": "Restkosten Fahrt"
+      },
+      "vehicle": {
+        "name": "Fahrzeug"
+      },
+      "obd_adapter": {
+        "name": "OBD Adapter"
+      },
+      "app_version": {
+        "name": "App Version"
+      },
+      "last_update": {
+        "name": "Letzte Nachricht"
+      }
+    },
+    "binary_sensor": {
+      "obd_connected": {
+        "name": "OBD verbunden"
+      },
+      "engine_running": {
+        "name": "Motor läuft"
+      },
+      "moving": {
+        "name": "Fahrzeug fährt"
+      },
+      "navigation_active": {
+        "name": "Navigation aktiv"
+      },
+      "app_online": {
+        "name": "App erreichbar"
+      }
+    },
+    "device_tracker": {
+      "location": {
+        "name": "Standort"
+      }
+    },
+    "event": {
+      "events": {
+        "name": "Ereignisse",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "trip_finished": "Fahrt beendet",
+              "navigation_started": "Navigation gestartet",
+              "navigation_ended": "Navigation beendet",
+              "refueled": "Getankt"
+            }
+          }
+        }
+      }
+    }
+  }
+}

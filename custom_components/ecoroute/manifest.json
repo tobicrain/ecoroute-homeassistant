@@ -1,0 +1,13 @@
+{
+  "domain": "ecoroute",
+  "name": "EcoRoute",
+  "codeowners": [],
+  "config_flow": true,
+  "dependencies": ["http", "webhook", "frontend"],
+  "documentation": "https://github.com/tobicrain/ecoroute-homeassistant",
+  "integration_type": "service",
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/tobicrain/ecoroute-homeassistant/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

@@ -1,0 +1,167 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "EcoRoute",
+        "description": "Adds a vehicle that the EcoRoute app feeds with data. The next step shows the address to enter in the app.",
+        "data": {
+          "name": "Vehicle name"
+        }
+      },
+      "pair": {
+        "title": "Pair with the app",
+        "description": "In EcoRoute open **Settings → Home Assistant** and paste this address under “EcoRoute extension”:\n\n`{url}`\n\nOn the iPhone you can also tap [Open in EcoRoute]({link}).\n\nThe address works like a password: anyone who knows it can send values. You can find it again under **Configure**."
+      }
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "EcoRoute",
+        "description": "Pairing address for the app:\n\n`{url}`",
+        "data": {
+          "online_minutes": "Minutes without a message until the app counts as offline"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "lpg_level": {
+        "name": "LPG tank content"
+      },
+      "lpg_level_percent": {
+        "name": "LPG tank level"
+      },
+      "lpg_range": {
+        "name": "LPG range"
+      },
+      "petrol_level": {
+        "name": "Petrol tank content"
+      },
+      "petrol_level_percent": {
+        "name": "Petrol tank level"
+      },
+      "petrol_range": {
+        "name": "Petrol range"
+      },
+      "total_range": {
+        "name": "Total range"
+      },
+      "running_fuel": {
+        "name": "Running fuel",
+        "state": {
+          "lpg": "LPG",
+          "petrol": "Petrol",
+          "diesel": "Diesel"
+        }
+      },
+      "speed": {
+        "name": "Speed"
+      },
+      "rpm": {
+        "name": "Engine speed"
+      },
+      "coolant_temperature": {
+        "name": "Coolant temperature"
+      },
+      "battery_voltage": {
+        "name": "Battery voltage"
+      },
+      "odometer": {
+        "name": "Odometer"
+      },
+      "trip_distance": {
+        "name": "Trip distance"
+      },
+      "trip_consumption": {
+        "name": "Trip consumption"
+      },
+      "last_trip_distance": {
+        "name": "Last trip distance"
+      },
+      "last_trip_consumption": {
+        "name": "Last trip consumption"
+      },
+      "last_trip_fuel": {
+        "name": "Last trip fuel used"
+      },
+      "last_trip_duration": {
+        "name": "Last trip duration"
+      },
+      "last_trip_time": {
+        "name": "Last trip time"
+      },
+      "price_lpg": {
+        "name": "LPG price"
+      },
+      "price_petrol": {
+        "name": "Petrol price"
+      },
+      "price_diesel": {
+        "name": "Diesel price"
+      },
+      "destination": {
+        "name": "Destination"
+      },
+      "remaining_distance": {
+        "name": "Remaining distance"
+      },
+      "arrival_time": {
+        "name": "Arrival"
+      },
+      "remaining_cost": {
+        "name": "Remaining trip cost"
+      },
+      "vehicle": {
+        "name": "Vehicle"
+      },
+      "obd_adapter": {
+        "name": "OBD adapter"
+      },
+      "app_version": {
+        "name": "App version"
+      },
+      "last_update": {
+        "name": "Last message"
+      }
+    },
+    "binary_sensor": {
+      "obd_connected": {
+        "name": "OBD connected"
+      },
+      "engine_running": {
+        "name": "Engine running"
+      },
+      "moving": {
+        "name": "Moving"
+      },
+      "navigation_active": {
+        "name": "Navigation active"
+      },
+      "app_online": {
+        "name": "App online"
+      }
+    },
+    "device_tracker": {
+      "location": {
+        "name": "Location"
+      }
+    },
+    "event": {
+      "events": {
+        "name": "Events",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "trip_finished": "Trip finished",
+              "navigation_started": "Navigation started",
+              "navigation_ended": "Navigation ended",
+              "refueled": "Refueled"
+            }
+          }
+        }
+      }
+    }
+  }
+}
