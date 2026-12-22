@@ -72,7 +72,7 @@ def test_extras_are_limited_and_checked(payload):
     payload["extras"] = [{"id": "ok_1", "name": "A", "value": 1}, {"id": "bad id!", "name": "B", "value": 2},
                          {"name": "ohne id"}, "kaputt"] + [{"id": f"x{i}", "name": "n", "value": i} for i in range(100)]
     ids = [e.id for e in parse(payload).extras]
-    assert "ok_1" in ids and "bad id!" not in ids and len(ids) <= 60
+    assert "ok_1" in ids and "bad id!" not in ids and len(ids) <= 200
 
 
 def test_is_ping():

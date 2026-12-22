@@ -179,7 +179,7 @@ def parse(payload: Any, *, now: datetime | None = None) -> EcoRouteData:
     raw_extras = payload.get("extras") or []
     if not isinstance(raw_extras, list):
         raise PayloadError("invalid_format", "„extras“ muss eine Liste sein")
-    for item in raw_extras[:60]:
+    for item in raw_extras[:200]:
         if not isinstance(item, dict):
             continue
         ident = _text(item, "id", 60)
