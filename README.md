@@ -8,7 +8,7 @@ Automatisierungen und ein Gerät mit allen Sensoren.
 
 - Kein Token, keine Cloud: Die App schickt ihre Daten an einen Webhook, den die Integration einrichtet. Die Adresse zeigt Home
   Assistant einmal bei der Einrichtung; sie ist wie ein Passwort.
-- Stand: Version 1.1.0, getestet gegen Home Assistant 2026.10.1 (30 automatische Tests, dazu ein Lauf mit der App im Simulator).
+- Stand: Version 1.3.0, getestet gegen Home Assistant 2026.10.1 (30 automatische Tests, dazu ein Lauf mit der App im Simulator).
   **Nicht** getestet: das Zusammenspiel mit einem echten OBD-Adapter und die Hintergrundabgleiche auf einem echten iPhone.
 
 ## Installieren
