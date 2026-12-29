@@ -10,12 +10,12 @@ from typing import Any
 
 from aiohttp import web
 
-from homeassistant.components import webhook
+from homeassistant.components import webhook, websocket_api
 from homeassistant.components.frontend import add_extra_js_url
 from homeassistant.components.http import StaticPathConfig
 from homeassistant.config_entries import ConfigEntry
-from homeassistant.core import HomeAssistant
-from homeassistant.helpers.dispatcher import async_dispatcher_send
+from homeassistant.core import HomeAssistant, callback
+from homeassistant.helpers.dispatcher import async_dispatcher_connect, async_dispatcher_send
 from homeassistant.helpers.typing import ConfigType
 
 from .const import (
@@ -29,6 +29,7 @@ from .const import (
     SIGNAL_UPDATE,
 )
 from .model import EcoRouteData, PayloadError, is_ping, parse
+from .trips import TripStore, websocket_trips
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -37,8 +38,9 @@ type EcoRouteConfigEntry = ConfigEntry[EcoRouteRuntime]
 
 @dataclass
 class EcoRouteRuntime:
-    """Laufzeitzustand eines Fahrzeugs: letzte Nachricht der App."""
+    """Laufzeitzustand eines Fahrzeugs: letzte Nachricht der App und gespeicherte Fahrten."""
 
+    trips: TripStore
     data: EcoRouteData | None = None
 
 
@@ -47,12 +49,21 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
     path = Path(__file__).parent / "frontend" / "ecoroute-card.js"
     await hass.http.async_register_static_paths([StaticPathConfig(CARD_URL, str(path), cache_headers=False)])
     add_extra_js_url(hass, f"{CARD_URL}?v={CARD_VERSION}")
+    websocket_api.async_register_command(hass, websocket_trips)
     return True
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: EcoRouteConfigEntry) -> bool:
     """Webhook für die App anmelden und die Entitäten anlegen."""
-    entry.runtime_data = EcoRouteRuntime()
+    trips = TripStore(hass, entry.entry_id)
+    await trips.async_load()
+    entry.runtime_data = EcoRouteRuntime(trips)
+
+    @callback
+    def store_trip(previous: EcoRouteData | None, data: EcoRouteData) -> None:
+        trips.async_add(data)
+
+    entry.async_on_unload(async_dispatcher_connect(hass, SIGNAL_UPDATE.format(entry.entry_id), store_trip))
     webhook.async_register(
         hass,
         DOMAIN,
@@ -68,6 +79,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: EcoRouteConfigEntry) -> 
 
 async def async_unload_entry(hass: HomeAssistant, entry: EcoRouteConfigEntry) -> bool:
     webhook.async_unregister(hass, entry.data[CONF_WEBHOOK_ID])
+    await entry.runtime_data.trips.async_save()
     return await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
 
 

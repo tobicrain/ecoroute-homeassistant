@@ -8,7 +8,8 @@ Automatisierungen und ein Gerät mit allen Sensoren.
 
 - Kein Token, keine Cloud: Die App schickt ihre Daten an einen Webhook, den die Integration einrichtet. Die Adresse zeigt Home
   Assistant einmal bei der Einrichtung; sie ist wie ein Passwort.
-- Stand: Version 1.3.0, getestet gegen Home Assistant 2026.10.1 (30 automatische Tests, dazu ein Lauf mit der App im Simulator).
+- Stand: Version 1.4.0, 37 automatische Tests gegen Home Assistant 2026.10.4. Neu: Fahrtenspeicher; Aussetzer beim Tankstand
+  zählen nicht mehr als Tanken.
   **Nicht** getestet: das Zusammenspiel mit einem echten OBD-Adapter und die Hintergrundabgleiche auf einem echten iPhone.
 
 ## Installieren
@@ -46,7 +47,7 @@ Alle Entitäten gehören zu einem Gerät (Name = Fahrzeugname). Bei „Dacia Big
 | Fahrten | aktuelle Fahrt (Strecke, Verbrauch); letzte Fahrt (Strecke, Verbrauch, Kraftstoff, Dauer, Zeitpunkt) |
 | Navigation | Navigation aktiv, Ziel, Reststrecke, Ankunft, Restkosten |
 | Preise | LPG, Benzin, Diesel (€/l) |
-| Ereignisse | `event`-Entität: Fahrt beendet, Navigation gestartet/beendet, Getankt (ab 4 l mehr im Tank) |
+| Ereignisse | `event`-Entität: Fahrt beendet, Navigation gestartet/beendet, Getankt (ab 4 l mehr als zuletzt bekannt; 0 l gilt als unbekannt) |
 | Standort | `device_tracker`, nur wenn du in der App „Standort senden“ einschaltest |
 | Diagnose | Fahrzeug, OBD-Adapter, App-Version, letzte Nachricht, App erreichbar |
 
@@ -55,6 +56,13 @@ Diagnosesensoren; sie lassen sich in den Entitäten einschalten.
 
 Unbekannte Werte stehen auf „unbekannt“, nie auf 0. Nach einem Neustart von Home Assistant bleibt der letzte Wert stehen.
 Die Reichweiten sind Schätzungen aus Tankinhalt und Verbrauchsmodell der App.
+
+## Fahrtenspeicher
+
+Jede abgeschlossene Fahrt ab 200 m bleibt dauerhaft gespeichert, unabhängig davon, wie lange Home Assistant seinen Verlauf
+aufbewahrt: Ende, Strecke, Verbrauch, Liter, Dauer, Kraftstoff und die Preise zu diesem Zeitpunkt. Die Datei liegt unter
+`.storage/ecoroute.trips_<Eintrag>` und bleibt auch beim Entfernen der Integration erhalten. Eigene Karten lesen die Fahrten
+über den WebSocket-Befehl `{"type": "ecoroute/trips"}` (je Fahrzeug `name` und `trips`).
 
 ## Kacheln
 
